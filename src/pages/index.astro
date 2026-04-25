@@ -1,0 +1,1070 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+interface ContentItem {
+  type: 'Video' | 'Webinar' | 'Presentation';
+  title: string;
+  description: string;
+  date: string;
+  duration: string;
+  link: string;
+}
+
+const contentItems: ContentItem[] = [
+  {
+    type: 'Webinar',
+    title: 'Earned Value Management in Practice',
+    description:
+      'A deep dive into EVM methodologies and real-world application across large infrastructure projects.',
+    date: '2024-11-15',
+    duration: '1h 20m',
+    link: '#',
+  },
+  {
+    type: 'Presentation',
+    title: 'Schedule Risk Analysis: Lessons from the Field',
+    description:
+      'Congress presentation covering schedule risk analysis techniques and communicating risk effectively to stakeholders.',
+    date: '2024-09-22',
+    duration: '45m',
+    link: '#',
+  },
+  {
+    type: 'Video',
+    title: 'Monte Carlo Simulation for Project Schedulers',
+    description:
+      'Step-by-step walkthrough of Monte Carlo simulation applied to project scheduling and cost estimation.',
+    date: '2024-10-08',
+    duration: '32m',
+    link: '#',
+  },
+  {
+    type: 'Webinar',
+    title: 'Delay Analysis: Methods and Best Practices',
+    description:
+      'Comprehensive overview covering TIA, Windows Analysis, and As-Planned vs As-Built delay methodologies.',
+    date: '2024-08-30',
+    duration: '1h 45m',
+    link: '#',
+  },
+  {
+    type: 'Presentation',
+    title: 'Digital Transformation in Project Controls',
+    description:
+      'How emerging technologies including AI and automated reporting are reshaping the project controls profession.',
+    date: '2024-06-14',
+    duration: '50m',
+    link: '#',
+  },
+  {
+    type: 'Video',
+    title: 'Building a Baseline Schedule That Works',
+    description:
+      'Practical guide to baseline schedule development: logic density, float management, and stakeholder alignment.',
+    date: '2024-07-19',
+    duration: '28m',
+    link: '#',
+  },
+];
+
+const typeColors: Record<string, string> = {
+  Video: '#1e5bbf',
+  Webinar: '#0ea572',
+  Presentation: '#7c3aed',
+};
+
+const typeIcons: Record<string, string> = {
+  Video: `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="17" stroke="currentColor" stroke-width="2"/><path d="M14 11.5l12 6.5-12 6.5V11.5z" fill="currentColor"/></svg>`,
+  Webinar: `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="4" y="8" width="28" height="18" rx="3" stroke="currentColor" stroke-width="2"/><path d="M13 30h10M18 26v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="17" r="4" stroke="currentColor" stroke-width="2"/></svg>`,
+  Presentation: `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="4" y="6" width="28" height="20" rx="3" stroke="currentColor" stroke-width="2"/><path d="M13 30l5-4 5 4M18 26v-8M12 18h12M12 14h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+};
+
+function fmtDate(d: string) {
+  return new Date(d).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+---
+
+<Layout>
+  <!-- ── Navigation ─────────────────────────────── -->
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="/" class="nav-logo">
+        <span class="logo-mark"></span>
+        <span>INTELICONTROL</span>
+      </a>
+      <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#content" class="nav-link">Videos</a>
+        <a href="#content" class="nav-link">Webinars</a>
+        <a href="#content" class="nav-link">Presentations</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link nav-cta">Get in Touch</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Hero ──────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-glow hero-glow-1"></div>
+      <div class="hero-glow hero-glow-2"></div>
+      <div class="hero-grid"></div>
+    </div>
+    <div class="container hero-content">
+      <div class="hero-eyebrow">Project Controls Professional</div>
+      <h1 class="hero-title">
+        Empowering the<br />
+        <span class="hero-title-accent">Project Controls</span><br />
+        Community
+      </h1>
+      <p class="hero-subtitle">
+        Practical expertise in scheduling, earned value management, forensic delay
+        analysis and cost control — shared through videos, webinars, and
+        conference presentations.
+      </p>
+      <div class="hero-actions">
+        <a href="#content" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+            ><path d="M4 2l10 6-10 6V2z" fill="currentColor"></path></svg
+          >
+          Watch Videos
+        </a>
+        <a href="#content" class="btn btn-outline">View Presentations &rarr;</a>
+      </div>
+    </div>
+    <div class="hero-wave">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,80 C360,10 1080,70 1440,0 L1440,80 Z" fill="white"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ── Stats ─────────────────────────────────── -->
+  <section class="section-sm" style="background: var(--off-white);">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-number">15+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Presentations Given</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">10k+</div>
+          <div class="stat-label">Professionals Reached</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">AACE</div>
+          <div class="stat-label">Member</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── About ─────────────────────────────────── -->
+  <section class="section" id="about">
+    <div class="container about-grid">
+      <div class="about-visual">
+        <div class="about-avatar">
+          <div class="avatar-initials">IC</div>
+        </div>
+        <div class="about-badge">
+          <span class="badge-icon">🎯</span>
+          <div>
+            <div class="badge-label">Specialisation</div>
+            <div class="badge-value">Project Controls</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="eyebrow">About</div>
+        <h2 class="section-title">
+          Project Controls<br />at the Highest Level
+        </h2>
+        <p class="body-text">
+          With extensive experience in project controls across major infrastructure,
+          resources and construction projects in Australia and internationally, I bring
+          practical, real-world expertise to complex programme delivery challenges.
+        </p>
+        <p class="body-text">
+          Through Intelicontrol, I share knowledge gained on large capital projects —
+          from baseline schedule development to forensic delay analysis — to help the
+          next generation of project controls professionals excel in their careers.
+        </p>
+        <div class="expertise-grid">
+          {
+            [
+              'Schedule Development',
+              'Earned Value Management',
+              'Forensic Delay Analysis',
+              'Cost Control & Forecasting',
+              'Monte Carlo Simulation',
+              'Schedule Risk Analysis',
+            ].map((skill) => (
+              <div class="expertise-item">
+                <span class="expertise-check">✓</span>
+                {skill}
+              </div>
+            ))
+          }
+        </div>
+        <a
+          href="https://linkedin.com/in/"
+          class="btn btn-navy"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Connect on LinkedIn &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Content Library ───────────────────────── -->
+  <section class="section" id="content" style="background: var(--off-white);">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">Featured Content</div>
+        <h2 class="section-title">Videos, Webinars &amp;<br />Presentations</h2>
+        <p class="section-subtitle">
+          Explore the project controls content library
+        </p>
+      </div>
+
+      <div class="filter-tabs" role="tablist" aria-label="Content filter">
+        <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="filter-tab" data-filter="Video" role="tab" aria-selected="false">Videos</button>
+        <button class="filter-tab" data-filter="Webinar" role="tab" aria-selected="false">Webinars</button>
+        <button class="filter-tab" data-filter="Presentation" role="tab" aria-selected="false">Presentations</button>
+      </div>
+
+      <div class="content-grid" id="content-grid">
+        {
+          contentItems.map((item) => (
+            <article class="card" data-type={item.type}>
+              <div
+                class="card-thumb"
+                style={`background: linear-gradient(135deg, ${typeColors[item.type]}20, ${typeColors[item.type]}40)`}
+              >
+                <span
+                  class="card-thumb-icon"
+                  style={`color: ${typeColors[item.type]}`}
+                  set:html={typeIcons[item.type]}
+                />
+              </div>
+              <div class="card-body">
+                <span
+                  class="card-badge"
+                  style={`background: ${typeColors[item.type]}1a; color: ${typeColors[item.type]}`}
+                >
+                  {item.type}
+                </span>
+                <h3 class="card-title">{item.title}</h3>
+                <p class="card-desc">{item.description}</p>
+                <div class="card-meta">
+                  <span>📅 {fmtDate(item.date)}</span>
+                  <span>⏱ {item.duration}</span>
+                </div>
+              </div>
+              <div class="card-foot">
+                <a href={item.link} class="card-link">
+                  Watch Now <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact CTA ───────────────────────────── -->
+  <section class="cta-section" id="contact">
+    <div class="container cta-inner">
+      <div>
+        <h2 class="cta-title">Invite Me to Speak at Your Event</h2>
+        <p class="cta-body">
+          Available for conferences, webinars, workshops and in-house training
+          sessions on project controls topics across Australia and internationally.
+        </p>
+      </div>
+      <a href="mailto:contact@intelicontrol.com.au" class="btn btn-primary">
+        Send an Email &rarr;
+      </a>
+    </div>
+  </section>
+
+  <!-- ── Footer ───────────────────────────────── -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="/" class="nav-logo footer-logo">
+          <span class="logo-mark"></span>
+          <span>INTELICONTROL</span>
+        </a>
+        <p class="footer-tagline">Project Controls Expertise</p>
+      </div>
+      <div class="footer-nav">
+        <div class="footer-col">
+          <div class="footer-col-title">Content</div>
+          <a href="#content">Videos</a>
+          <a href="#content">Webinars</a>
+          <a href="#content">Presentations</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Connect</div>
+          <a href="https://linkedin.com/in/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://youtube.com/" target="_blank" rel="noopener">YouTube</a>
+          <a href="mailto:contact@intelicontrol.com.au">Email</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; {new Date().getFullYear()} Intelicontrol. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</Layout>
+
+<style>
+  /* ── Nav ──────────────────────────────────────── */
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1.25rem 0;
+    transition:
+      background var(--transition),
+      box-shadow var(--transition),
+      padding var(--transition);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--white);
+    letter-spacing: 0.06em;
+  }
+
+  .logo-mark {
+    width: 22px;
+    height: 22px;
+    background: var(--accent);
+    border-radius: 4px;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .nav-link {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: color var(--transition);
+  }
+
+  .nav-link:hover {
+    color: var(--white);
+  }
+
+  .nav-cta {
+    background: var(--accent);
+    color: var(--navy) !important;
+    font-weight: 700;
+    padding: 0.5rem 1.25rem;
+    border-radius: var(--radius);
+    transition: background var(--transition);
+  }
+
+  .nav-cta:hover {
+    background: var(--accent-dim);
+  }
+
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: 4px;
+  }
+
+  .nav-hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+  }
+
+  /* ── Hero ──────────────────────────────────────── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: var(--navy);
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 65% 50%, #1a3a6b 0%, #0b1d3a 65%);
+  }
+
+  .hero-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+  }
+
+  .hero-glow-1 {
+    width: 500px;
+    height: 500px;
+    background: #1e5bbf;
+    top: -100px;
+    right: -50px;
+    opacity: 0.15;
+  }
+
+  .hero-glow-2 {
+    width: 400px;
+    height: 400px;
+    background: var(--accent);
+    bottom: 0;
+    left: -100px;
+    opacity: 0.08;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    padding-top: 8rem;
+    padding-bottom: 6rem;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(240, 165, 0, 0.12);
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.75rem;
+    border: 1px solid rgba(240, 165, 0, 0.25);
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 5.5vw, 4.25rem);
+    font-weight: 900;
+    line-height: 1.07;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title-accent {
+    color: var(--accent);
+  }
+
+  .hero-subtitle {
+    font-size: 1.125rem;
+    color: rgba(255, 255, 255, 0.68);
+    max-width: 560px;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    line-height: 0;
+  }
+
+  .hero-wave svg {
+    width: 100%;
+    height: 80px;
+  }
+
+  /* ── Buttons ───────────────────────────────────── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.75rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    transition: all var(--transition);
+    white-space: nowrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--navy);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-dim);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(240, 165, 0, 0.4);
+  }
+
+  .btn-outline {
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .btn-outline:hover {
+    border-color: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .btn-navy {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .btn-navy:hover {
+    background: var(--navy-mid);
+    transform: translateY(-1px);
+  }
+
+  /* ── Stats ─────────────────────────────────────── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  .stat {
+    text-align: center;
+    padding: 1.75rem 1rem;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-200);
+  }
+
+  .stat-number {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.02em;
+  }
+
+  .stat-label {
+    font-size: 0.775rem;
+    font-weight: 600;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── About ─────────────────────────────────────── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .about-avatar {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, var(--navy-mid), var(--navy));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-lg), 0 0 0 10px rgba(11, 29, 58, 0.06);
+  }
+
+  .avatar-initials {
+    font-size: 4.5rem;
+    font-weight: 900;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+
+  .about-badge {
+    position: absolute;
+    bottom: -0.75rem;
+    right: -0.5rem;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    padding: 0.875rem 1.125rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border: 1px solid var(--gray-200);
+  }
+
+  .badge-icon {
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+
+  .badge-label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gray-500);
+    font-weight: 600;
+  }
+
+  .badge-value {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .eyebrow {
+    display: inline-block;
+    color: var(--blue);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.12;
+    color: var(--navy);
+    margin-bottom: 1.25rem;
+  }
+
+  .section-subtitle {
+    font-size: 1.0625rem;
+    color: var(--gray-500);
+  }
+
+  .body-text {
+    font-size: 1rem;
+    color: var(--gray-700);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.625rem;
+    margin: 1.75rem 0 2rem;
+  }
+
+  .expertise-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--gray-700);
+  }
+
+  .expertise-check {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+  }
+
+  /* ── Content Section ────────────────────────────── */
+  .section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .section-header .section-title {
+    margin-bottom: 0.75rem;
+  }
+
+  .filter-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-tab {
+    padding: 0.5rem 1.5rem;
+    border-radius: 100px;
+    border: 2px solid var(--gray-200);
+    background: var(--white);
+    color: var(--gray-500);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: all var(--transition);
+  }
+
+  .filter-tab:hover {
+    border-color: var(--navy);
+    color: var(--navy);
+  }
+
+  .content-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-200);
+    display: flex;
+    flex-direction: column;
+    transition:
+      box-shadow var(--transition),
+      transform var(--transition);
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+  }
+
+  .card-thumb {
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-thumb-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-body {
+    padding: 1.25rem;
+    flex: 1;
+  }
+
+  .card-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.2rem 0.65rem;
+    border-radius: 100px;
+    margin-bottom: 0.75rem;
+  }
+
+  .card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.4;
+    margin-bottom: 0.5rem;
+  }
+
+  .card-desc {
+    font-size: 0.875rem;
+    color: var(--gray-500);
+    line-height: 1.65;
+    margin-bottom: 0.875rem;
+  }
+
+  .card-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.75rem;
+    color: var(--gray-400);
+    font-weight: 500;
+  }
+
+  .card-foot {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--gray-200);
+  }
+
+  .card-link {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--blue);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    transition: gap var(--transition);
+  }
+
+  .card-link:hover {
+    gap: 0.625rem;
+  }
+
+  /* ── CTA Section ────────────────────────────────── */
+  .cta-section {
+    background: var(--navy);
+    padding: 5rem 0;
+  }
+
+  .cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .cta-title {
+    font-size: clamp(1.5rem, 3vw, 2.125rem);
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 0.625rem;
+  }
+
+  .cta-body {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.6);
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  /* ── Footer ─────────────────────────────────────── */
+  .footer {
+    background: #060d1a;
+    padding: 4rem 0 0;
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .footer-logo {
+    font-size: 1rem;
+  }
+
+  .footer-tagline {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.35);
+    margin-top: 0.5rem;
+  }
+
+  .footer-nav {
+    display: flex;
+    gap: 3rem;
+  }
+
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .footer-col-title {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.35);
+    margin-bottom: 0.25rem;
+  }
+
+  .footer-col a {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.55);
+    transition: color var(--transition);
+  }
+
+  .footer-col a:hover {
+    color: var(--white);
+  }
+
+  .footer-bottom {
+    padding: 1.5rem 0;
+    text-align: center;
+  }
+
+  .footer-bottom p {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.25);
+  }
+
+  /* ── Responsive ─────────────────────────────────── */
+  @media (max-width: 960px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .about-visual {
+      order: -1;
+    }
+
+    .content-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: rgba(11, 29, 58, 0.98);
+      padding: 1.5rem;
+      gap: 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-hamburger {
+      display: flex;
+    }
+
+    .content-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-avatar {
+      width: 220px;
+      height: 220px;
+    }
+
+    .avatar-initials {
+      font-size: 3.5rem;
+    }
+
+    .cta-inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .footer-inner {
+      grid-template-columns: 1fr;
+    }
+
+    .footer-nav {
+      flex-wrap: wrap;
+    }
+  }
+</style>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener(
+    'scroll',
+    () => {
+      nav?.classList.toggle('scrolled', window.scrollY > 50);
+    },
+    { passive: true }
+  );
+
+  // Mobile menu toggle
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('nav-links');
+  hamburger?.addEventListener('click', () => {
+    const isOpen = navLinks?.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  // Close mobile menu on nav link click
+  navLinks?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      hamburger?.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Content filter tabs
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.filter-tab');
+  const cards = document.querySelectorAll<HTMLElement>('.card');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const filter = tab.getAttribute('data-filter');
+
+      tabs.forEach((t) => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+
+      cards.forEach((card) => {
+        const type = card.getAttribute('data-type');
+        if (filter === 'all' || type === filter) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>
