@@ -647,8 +647,9 @@ const stats = [
   .logo-text {
     font-weight: 700;
     font-size: 1.0625rem;
-    color: var(--white);
+    color: var(--dark);
     letter-spacing: -0.01em;
+    transition: color var(--transition);
   }
 
   .nav-links {
@@ -658,13 +659,13 @@ const stats = [
   }
 
   .nav-link {
-    color: rgba(255,255,255,0.7);
+    color: var(--gray-700);
     font-size: 0.875rem;
     font-weight: 500;
     transition: color var(--transition);
   }
 
-  .nav-link:hover { color: var(--white); }
+  .nav-link:hover { color: var(--dark); }
 
   .nav-cta {
     background: var(--brand);
@@ -680,6 +681,14 @@ const stats = [
     box-shadow: var(--shadow-brand);
   }
 
+  .nav.scrolled .logo-text { color: var(--white); }
+  .nav.scrolled .nav-link { color: rgba(255,255,255,0.7); }
+  .nav.scrolled .nav-link:hover { color: var(--white); }
+  .nav.scrolled .nav-hamburger span { background: var(--white); }
+
+  .nav-links.open .nav-link { color: rgba(255,255,255,0.7); }
+  .nav-links.open .nav-link:hover { color: var(--white); }
+
   .nav-hamburger {
     display: none;
     flex-direction: column;
@@ -691,15 +700,16 @@ const stats = [
     display: block;
     width: 24px;
     height: 2px;
-    background: var(--white);
+    background: var(--dark);
     border-radius: 2px;
+    transition: background var(--transition);
   }
 
   /* ── Hero ────────────────────────────────────────────── */
   .hero {
     position: relative;
     min-height: 100vh;
-    background: var(--dark);
+    background: var(--white);
     display: flex;
     align-items: center;
     overflow: hidden;
@@ -714,8 +724,8 @@ const stats = [
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
     background-size: 48px 48px;
   }
 
@@ -776,7 +786,7 @@ const stats = [
     font-size: clamp(2.25rem, 4.5vw, 3.5rem);
     font-weight: 900;
     line-height: 1.08;
-    color: var(--white);
+    color: var(--dark);
     margin-bottom: 1.5rem;
   }
 
@@ -784,7 +794,7 @@ const stats = [
 
   .hero-sub {
     font-size: 1.0625rem;
-    color: rgba(255,255,255,0.55);
+    color: var(--gray-500);
     line-height: 1.8;
     max-width: 480px;
     margin-bottom: 2.5rem;
@@ -796,12 +806,7 @@ const stats = [
     flex-wrap: wrap;
   }
 
-  .hero-wave {
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    line-height: 0;
-  }
-  .hero-wave svg { width: 100%; height: 80px; }
+  .hero-wave { display: none; }
 
   /* ── Dashboard Visual ───────────────────────────────── */
   .hero-visual {
@@ -928,13 +933,13 @@ const stats = [
 
   .floating-badge {
     position: absolute;
-    background: var(--dark-2);
-    border: 1px solid var(--dark-border);
+    background: var(--white);
+    border: 1px solid var(--gray-200);
     border-radius: var(--radius);
     padding: 0.5rem 0.875rem;
     font-size: 0.72rem;
     font-weight: 600;
-    color: rgba(255,255,255,0.8);
+    color: var(--dark);
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -984,14 +989,14 @@ const stats = [
   }
 
   .btn-ghost {
-    border: 1.5px solid rgba(255,255,255,0.18);
-    color: rgba(255,255,255,0.75);
-    background: rgba(255,255,255,0.04);
+    border: 1.5px solid var(--gray-300);
+    color: var(--gray-700);
+    background: transparent;
   }
   .btn-ghost:hover {
-    border-color: rgba(255,255,255,0.5);
-    color: var(--white);
-    background: rgba(255,255,255,0.08);
+    border-color: var(--gray-500);
+    color: var(--dark);
+    background: rgba(0,0,0,0.02);
   }
 
   .btn-brand-outline {
@@ -1024,13 +1029,13 @@ const stats = [
   }
 
   .btn-ghost-cta {
-    border: 1.5px solid rgba(255,255,255,0.2);
-    color: rgba(255,255,255,0.7);
-    background: rgba(255,255,255,0.05);
+    border: 1.5px solid var(--gray-300);
+    color: var(--gray-700);
+    background: transparent;
   }
   .btn-ghost-cta:hover {
-    border-color: rgba(255,255,255,0.5);
-    color: var(--white);
+    border-color: var(--gray-500);
+    color: var(--dark);
   }
 
   /* ── Stats ───────────────────────────────────────────── */
@@ -1079,7 +1084,7 @@ const stats = [
     margin-bottom: 0.875rem;
   }
 
-  .eyebrow-light { color: rgba(232,66,112,0.8); }
+  .eyebrow-light { color: var(--brand); }
 
   .section-title {
     font-size: clamp(1.75rem, 3vw, 2.5rem);
@@ -1089,7 +1094,7 @@ const stats = [
     margin-bottom: 1rem;
   }
 
-  .section-title-light { color: var(--white); }
+  .section-title-light { color: var(--dark); }
 
   .section-sub {
     font-size: 1.0625rem;
@@ -1099,7 +1104,7 @@ const stats = [
     line-height: 1.75;
   }
 
-  .section-sub-light { color: rgba(255,255,255,0.5); }
+  .section-sub-light { color: var(--gray-500); }
 
   /* ── Services ────────────────────────────────────────── */
   .services-grid {
@@ -1200,8 +1205,10 @@ const stats = [
 
   /* ── Why Section ─────────────────────────────────────── */
   .why-section {
-    background: var(--dark);
+    background: var(--white);
     padding: 6rem 0;
+    border-top: 1px solid var(--gray-100);
+    border-bottom: 1px solid var(--gray-100);
   }
 
   .why-inner {
@@ -1215,7 +1222,7 @@ const stats = [
     font-size: clamp(1.75rem, 3vw, 2.5rem);
     font-weight: 800;
     line-height: 1.15;
-    color: var(--white);
+    color: var(--dark);
     margin-bottom: 1.5rem;
   }
 
@@ -1223,7 +1230,7 @@ const stats = [
 
   .why-body {
     font-size: 1rem;
-    color: rgba(255,255,255,0.55);
+    color: var(--gray-600);
     line-height: 1.8;
     margin-bottom: 1rem;
   }
@@ -1237,8 +1244,8 @@ const stats = [
   }
 
   .cap-chip {
-    background: var(--dark-2);
-    border: 1px solid var(--dark-border);
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
     border-radius: var(--radius);
     padding: 1rem;
     display: flex;
@@ -1257,13 +1264,13 @@ const stats = [
   .cap-label {
     font-size: 0.8125rem;
     font-weight: 700;
-    color: rgba(255,255,255,0.85);
+    color: var(--dark);
     margin-bottom: 0.125rem;
   }
 
   .cap-sub {
     font-size: 0.7rem;
-    color: rgba(255,255,255,0.35);
+    color: var(--gray-500);
     font-weight: 500;
   }
 
@@ -1315,7 +1322,7 @@ const stats = [
 
   /* ── Tools Section ───────────────────────────────────── */
   .tools-section {
-    background: var(--dark-2);
+    background: var(--gray-50);
   }
 
   .tools-grid {
@@ -1325,16 +1332,17 @@ const stats = [
   }
 
   .tool-card {
-    background: var(--dark-3);
-    border: 1px solid var(--dark-border);
+    background: var(--white);
+    border: 1px solid var(--gray-200);
     border-radius: var(--radius-lg);
     padding: 1.75rem;
-    transition: border-color var(--transition), box-shadow var(--transition);
+    transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
   }
 
   .tool-card:hover {
     border-color: rgba(232,66,112,0.3);
-    box-shadow: 0 0 0 1px rgba(232,66,112,0.08), var(--shadow-lg);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
   }
 
   .tool-header {
@@ -1376,29 +1384,29 @@ const stats = [
   }
 
   .status-coming-soon {
-    background: rgba(255,255,255,0.06);
-    color: rgba(255,255,255,0.35);
-    border: 1px solid rgba(255,255,255,0.08);
+    background: var(--gray-100);
+    color: var(--gray-500);
+    border: 1px solid var(--gray-200);
   }
 
   .tool-title {
     font-size: 1.125rem;
     font-weight: 700;
-    color: var(--white);
+    color: var(--dark);
     margin-bottom: 0.5rem;
   }
 
   .tool-desc {
     font-size: 0.875rem;
-    color: rgba(255,255,255,0.45);
+    color: var(--gray-500);
     line-height: 1.7;
     margin-bottom: 1.25rem;
   }
 
   .tool-preview {
     height: 100px;
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.05);
+    background: var(--gray-100);
+    border: 1px solid var(--gray-200);
     border-radius: var(--radius);
     margin-bottom: 1.25rem;
     padding: 0.875rem;
@@ -1432,7 +1440,7 @@ const stats = [
 
   .gantt-row {
     height: 10px;
-    background: rgba(255,255,255,0.04);
+    background: var(--gray-200);
     border-radius: 3px;
     overflow: hidden;
   }
@@ -1458,7 +1466,7 @@ const stats = [
 
   .ai-line {
     height: 8px;
-    background: rgba(255,255,255,0.08);
+    background: var(--gray-200);
     border-radius: 4px;
     position: relative;
     overflow: hidden;
@@ -1688,8 +1696,9 @@ const stats = [
 
   /* ── CTA ─────────────────────────────────────────────── */
   .cta-section {
-    background: var(--dark);
+    background: var(--gray-50);
     padding: 6rem 0;
+    border-top: 1px solid var(--gray-200);
   }
 
   .cta-inner {
@@ -1703,14 +1712,14 @@ const stats = [
   .cta-title {
     font-size: clamp(1.5rem, 3vw, 2.25rem);
     font-weight: 800;
-    color: var(--white);
+    color: var(--dark);
     margin-bottom: 0.75rem;
     line-height: 1.15;
   }
 
   .cta-body {
     font-size: 1rem;
-    color: rgba(255,255,255,0.5);
+    color: var(--gray-600);
     max-width: 520px;
     line-height: 1.75;
   }
