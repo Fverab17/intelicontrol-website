@@ -455,19 +455,20 @@ const stats = [
           </p>
           <div class="training-topics">
             {[
-              'Power BI for Project Controls',
-              'Primavera P6 Advanced',
-              'AI & Automation Workflows',
-              'Forecasting & Earned Value',
-              'Delay Analysis Methods',
-              'PMO Reporting Mastery',
+              'Power BI and AI in Project Controls',
+              'Primavera P6 and AI for Planners',
+              'Power BI Fundamentals',
+              'Cost Control in Megaprojects',
+              'PSP exam prep',
+              'CCP exam prep',
+              'PMO-CP exam prep',
             ].map((t) => (
               <span class="topic-chip">{t}</span>
             ))}
           </div>
           <div class="training-actions">
-            <a href="#contact" class="btn btn-brand">Register Interest</a>
-            <a href="#contact" class="btn btn-outline-dark">Join Mailing List</a>
+            <a href="/courses/" class="btn btn-brand">Join the Waiting List</a>
+            <a href="https://www.youtube.com/@intelicontrol" class="btn btn-outline-dark" target="_blank" rel="noopener">Watch Free Videos</a>
           </div>
         </div>
         <div class="training-visual">
@@ -478,18 +479,18 @@ const stats = [
                 <path d="M20 10v10l6 4" stroke="#e84270" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
-            <div class="cs-title">Courses Launching Soon</div>
-            <div class="cs-sub">Self-paced and live cohort options</div>
+            <div class="cs-title">Courses in Development</div>
+            <div class="cs-sub">Tick the ones you want and hear first</div>
             <div class="cs-modules">
-              {['Module 1: Power BI Fundamentals', 'Module 2: DAX for Controls', 'Module 3: Live Dashboards', 'Module 4: AI Integration'].map((m) => (
+              {['Power BI and AI in Project Controls', 'Primavera P6 and AI for Planners', 'Power BI Fundamentals', 'Cost Control in Megaprojects', 'Exam prep: PSP, CCP and PMO-CP'].map((m) => (
                 <div class="cs-module">
-                  <span class="cs-lock">🔒</span>
+                  <span class="cs-dot"></span>
                   {m}
                 </div>
               ))}
             </div>
-            <a href="#contact" class="btn btn-brand" style="width: 100%; justify-content: center; margin-top: 1rem;">
-              Notify Me When Live
+            <a href="/courses/" class="btn btn-brand" style="width: 100%; justify-content: center; margin-top: 1rem;">
+              Join the Waiting List
             </a>
           </div>
         </div>
@@ -1600,7 +1601,12 @@ const stats = [
     padding: 0.75rem 1rem;
   }
 
-  .cs-lock { font-size: 0.875rem; }
+  .cs-dot {
+    flex: none;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--brand);
+  }
 
   /* ── About ───────────────────────────────────────────── */
   .about-grid {
