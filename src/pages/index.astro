@@ -110,9 +110,9 @@ const tools = [
 
 const stats = [
   { num: '12+', label: 'Years Experience' },
-  { num: '50+', label: 'Presentations Given' },
-  { num: '10k+', label: 'Professionals Reached' },
-  { num: 'AACE', label: 'Certified Member' },
+  { num: '4', label: 'Countries Worked In' },
+  { num: 'CPEng', label: 'Chartered Engineer' },
+  { num: 'CCP + PSP', label: 'AACE Certified' },
 ];
 ---
 
@@ -170,6 +170,9 @@ const stats = [
         <p class="hero-sub">
           Consulting, Training and Digital Tools for Project Teams,
           PMOs and Capital Projects.
+        </p>
+        <p class="hero-led">
+          Led by <strong>Frank Vera Barces</strong>, CPEng, CCP, PSP
         </p>
         <div class="hero-actions">
           <a href="#contact" class="btn btn-brand">Book a Consultation</a>
@@ -503,7 +506,7 @@ const stats = [
     <div class="container about-grid">
       <div class="about-visual">
         <div class="about-avatar">
-          <div class="avatar-initials">IC</div>
+          <div class="avatar-initials">FV</div>
         </div>
         <div class="about-badge">
           <span class="badge-icon">🎯</span>
@@ -525,24 +528,47 @@ const stats = [
         <h2 class="section-title">
           Project Controls Experience<br />That Goes Beyond Scheduling
         </h2>
+        <div class="about-name">
+          <div class="about-name-main">Frank Vera Barces</div>
+          <div class="about-name-sub">CPEng, CCP, PSP, PMO-CP &middot; Founder of Intelicontrol</div>
+        </div>
         <p class="body-text">
-          With 12+ years across oil &amp; gas, mining, infrastructure and capital projects
-          in Australia and internationally, I bring real-world project controls expertise
-          to the challenges modern project teams face.
+          I'm a project controls lead with 12+ years on major capital projects and CAPEX
+          portfolios across oil &amp; gas, mining and rail, in Australia, Indonesia, Peru and
+          Argentina. I've worked on the owner's side and with EPC and EPCM contractors,
+          across planning, cost control, forecasting, change and risk.
         </p>
         <p class="body-text">
-          Through Intelicontrol, I combine that delivery experience with Power BI,
-          AI-driven automation and practical training — helping teams move from manual
-          reporting to intelligent project controls.
+          My specialty is connecting the systems: bringing Primavera P6, SAP and contractor
+          data together into integrated schedules and Power BI reporting that project teams
+          and leadership use every day. Through Intelicontrol I offer that experience as
+          consulting, training and tools.
         </p>
-        <div class="expertise-grid">
+        <div class="about-label">Credentials</div>
+        <div class="cred-list">
           {[
-            'Oil & Gas', 'Mining', 'Infrastructure', 'Construction',
-            'PMO Leadership', 'Power BI', 'AI & Automation', 'AACE Member',
-          ].map((item) => (
-            <div class="expertise-item">
+            ['Chartered Professional Engineer (CPEng, NER)', 'Engineers Australia'],
+            ['Certified Cost Professional (CCP)', 'AACE International'],
+            ['Planning and Scheduling Professional (PSP)', 'AACE International'],
+            ['PMO Certified Professional (PMO-CP)', 'PMI'],
+            ['Power BI Data Analyst (PL-300)', 'Microsoft Certified'],
+            ['Master of Engineering', 'University of Melbourne'],
+          ].map(([name, issuer]) => (
+            <div class="cred-item">
               <span class="expertise-check">✓</span>
-              {item}
+              <span><strong>{name}</strong><span class="cred-issuer">{issuer}</span></span>
+            </div>
+          ))}
+        </div>
+        <div class="about-label">Recognition</div>
+        <div class="cred-list">
+          {[
+            ['Finalist, Chartered Project Controls Engineer of the Year', 'Project Controls Expo Awards, 2023'],
+            ['Speaker, Project Controls Expo', 'Melbourne, 2023 and 2024'],
+          ].map(([name, issuer]) => (
+            <div class="cred-item">
+              <span class="expertise-check">✓</span>
+              <span><strong>{name}</strong><span class="cred-issuer">{issuer}</span></span>
             </div>
           ))}
         </div>
@@ -798,8 +824,17 @@ const stats = [
     color: var(--gray-500);
     line-height: 1.8;
     max-width: 480px;
-    margin-bottom: 2.5rem;
+    margin-bottom: 1rem;
   }
+
+  .hero-led {
+    font-size: 0.9375rem;
+    color: var(--gray-600);
+    margin-bottom: 2.25rem;
+    padding-left: 0.875rem;
+    border-left: 3px solid var(--brand);
+  }
+  .hero-led strong { color: var(--dark); font-weight: 700; }
 
   .hero-actions {
     display: flex;
@@ -1632,6 +1667,23 @@ const stats = [
     box-shadow: var(--shadow-lg), 0 0 0 8px rgba(13,17,23,0.06);
   }
 
+  .about-name {
+    margin: 0.25rem 0 1.25rem;
+    padding-left: 0.875rem;
+    border-left: 3px solid var(--brand);
+  }
+  .about-name-main {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--dark);
+    line-height: 1.3;
+  }
+  .about-name-sub {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--gray-500);
+  }
+
   .avatar-initials {
     font-size: 4rem;
     font-weight: 900;
@@ -1675,6 +1727,34 @@ const stats = [
     font-size: 0.875rem;
     font-weight: 700;
     color: var(--dark);
+  }
+
+  .about-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin: 1.5rem 0 0.75rem;
+  }
+  .cred-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem 1.25rem;
+  }
+  .cred-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--gray-700);
+    line-height: 1.4;
+  }
+  .cred-item strong { font-weight: 600; display: block; }
+  .cred-issuer { display: block; font-size: 0.8125rem; color: var(--gray-500); }
+  .cred-list:last-of-type { margin-bottom: 2rem; }
+  @media (max-width: 560px) {
+    .cred-list { grid-template-columns: 1fr; }
   }
 
   .expertise-grid {
